@@ -1,0 +1,485 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+    --background: #0b0f19;
+    --sidebar: #0e1421;
+    --surface: #131b2b;
+    --border: #263044;
+    --text: #edf1f8;
+    --muted: #9ba8bd;
+    --gold: #d8b66a;
+    --gold-light: #f0dba3;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    background: var(--background);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+}
+
+button,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* MAIN LAYOUT */
+
+.app {
+    display: flex;
+    width: 100%;
+    height: 100dvh;
+    min-height: 500px;
+    overflow: hidden;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 280px;
+    min-width: 280px;
+    padding: 28px 20px;
+    background: var(--sidebar);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+}
+
+.brand {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+}
+
+.brand-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    color: var(--gold-light);
+    background: #292718;
+    border: 1px solid #61502d;
+    font-size: 29px;
+}
+
+.brand h2 {
+    margin: 0;
+    font-size: 17px;
+}
+
+.brand p {
+    margin: 5px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.new-chat {
+    margin-top: 38px;
+    padding: 14px;
+    border: 1px solid #54472e;
+    border-radius: 10px;
+    background: #242317;
+    color: var(--gold-light);
+    text-align: left;
+    font-size: 14px;
+}
+
+.new-chat:hover {
+    background: #322b1b;
+}
+
+.sidebar-info {
+    margin-top: 26px;
+    color: #b6c1d2;
+    font-size: 13px;
+}
+
+.status-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 8px;
+    border-radius: 50%;
+    background: #66c99a;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    color: #8994a9;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* MAIN CONTENT */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+/* HEADER */
+
+.topbar {
+    min-height: 94px;
+    padding: 20px 5%;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.eyebrow {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--gold);
+}
+
+.topbar h3 {
+    margin: 7px 0 0;
+    font-size: 21px;
+}
+
+.online-badge {
+    padding: 10px 15px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    color: #c4cede;
+    font-size: 13px;
+}
+
+/* WELCOME SCREEN */
+
+.welcome {
+    width: min(900px, 90%);
+    margin: auto;
+    padding: 40px 0;
+    text-align: center;
+}
+
+.emblem {
+    width: 76px;
+    height: 76px;
+    margin: 0 auto 25px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #66532e;
+    border-radius: 20px;
+    background: #211e16;
+    color: var(--gold-light);
+    font-family: 'Playfair Display', serif;
+    font-size: 45px;
+}
+
+.welcome-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--gold);
+}
+
+.welcome h1 {
+    margin: 22px 0;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 3.5vw, 58px);
+    line-height: 1.25;
+}
+
+.welcome h1 span {
+    color: var(--gold-light);
+}
+
+.welcome > p {
+    max-width: 620px;
+    margin: 0 auto;
+    color: var(--muted);
+    line-height: 1.9;
+    font-size: 16px;
+}
+
+/* SUGGESTED QUESTIONS */
+
+.suggestions {
+    margin-top: 38px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    text-align: left;
+}
+
+.suggestions button {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface);
+    color: var(--text);
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.suggestions button:hover {
+    border-color: #887044;
+    transform: translateY(-2px);
+}
+
+.suggestions button > span {
+    color: var(--gold);
+    font-size: 25px;
+}
+
+.suggestions button div {
+    flex: 1;
+}
+
+.suggestions strong,
+.suggestions small {
+    display: block;
+}
+
+.suggestions strong {
+    font-size: 15px;
+}
+
+.suggestions small {
+    margin-top: 7px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.suggestions b {
+    color: var(--gold);
+    font-size: 18px;
+}
+
+/* CHAT MESSAGES */
+
+.chat-messages {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    display: none;
+    padding: 35px 6%;
+}
+
+.chat-messages.active {
+    display: block;
+}
+
+.message {
+    max-width: 1000px;
+    margin: 0 auto 32px;
+    line-height: 1.9;
+    font-size: 16px;
+    overflow-wrap: anywhere;
+}
+
+.message .role {
+    margin-bottom: 10px;
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.message .content {
+    white-space: pre-wrap;
+    font-size: 16px;
+}
+
+.message.user .content {
+    display: inline-block;
+    max-width: 85%;
+    padding: 15px 20px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: var(--surface);
+}
+
+/* CHAT INPUT */
+
+.chat-footer {
+    flex-shrink: 0;
+    padding: 20px 6% 16px;
+    background: linear-gradient(
+        to bottom,
+        rgba(11, 15, 25, 0),
+        var(--background) 20%
+    );
+}
+
+.input-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 13px 15px 13px 20px;
+    display: flex;
+    align-items: flex-end;
+    gap: 15px;
+    border: 1px solid #344057;
+    border-radius: 17px;
+    background: var(--surface);
+    box-shadow: 0 8px 35px rgba(0, 0, 0, 0.15);
+}
+
+.input-container:focus-within {
+    border-color: #887044;
+}
+
+textarea {
+    flex: 1;
+    min-width: 0;
+    resize: none;
+    max-height: 160px;
+    padding: 10px 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+textarea::placeholder {
+    color: #8994a9;
+}
+
+#sendButton {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 13px;
+    background: var(--gold);
+    color: #17140d;
+    font-size: 29px;
+    transition: background 0.2s;
+}
+
+#sendButton:hover {
+    background: var(--gold-light);
+}
+
+#sendButton:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+.disclaimer {
+    max-width: 1000px;
+    margin: 12px auto 0;
+    text-align: center;
+    color: #8994a9;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+/* SCROLLBAR */
+
+.chat-messages::-webkit-scrollbar {
+    width: 8px;
+}
+
+.chat-messages::-webkit-scrollbar-thumb {
+    background: #344057;
+    border-radius: 10px;
+}
+
+/* MOBILE */
+
+@media (max-width: 800px) {
+    .sidebar {
+        width: 220px;
+        min-width: 220px;
+        padding: 22px 15px;
+    }
+
+    .welcome {
+        width: 92%;
+    }
+
+    .welcome h1 {
+        font-size: 38px;
+    }
+
+    .suggestions button {
+        padding: 15px;
+    }
+}
+
+@media (max-width: 600px) {
+    .sidebar {
+        display: none;
+    }
+
+    .topbar {
+        min-height: 75px;
+        padding: 15px 20px;
+    }
+
+    .topbar h3 {
+        font-size: 18px;
+    }
+
+    .eyebrow {
+        font-size: 9px;
+    }
+
+    .online-badge {
+        display: none;
+    }
+
+    .welcome {
+        padding: 25px 0;
+    }
+
+    .welcome h1 {
+        font-size: 34px;
+    }
+
+    .welcome > p {
+        font-size: 14px;
+    }
+
+    .suggestions {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        margin-top: 25px;
+    }
+
+    .chat-messages {
+        padding: 22px 17px;
+    }
+
+    .message,
+    .message .content {
+        font-size: 15px;
+    }
+
+    .chat-footer {
+        padding: 12px;
+    }
+
+    textarea {
+        font-size: 16px;
+    }
+}

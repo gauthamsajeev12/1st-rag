@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Constitution AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">§</div>
+
+            <div>
+                <h2>Constitution AI</h2>
+                <p>Indian Constitution Assistant</p>
+            </div>
+        </div>
+
+        <button class="new-chat" onclick="newChat()">
+            + New conversation
+        </button>
+
+        <div class="sidebar-info">
+            <span class="status-dot"></span>
+            RAG system ready
+        </div>
+
+        <div class="sidebar-footer">
+            Built with Retrieval-Augmented Generation
+        </div>
+    </aside>
+
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <span class="eyebrow">INDIA · KNOW YOUR RIGHTS</span>
+                <h3>Ask the Constitution</h3>
+            </div>
+
+            <div class="online-badge">
+                <span class="status-dot"></span>
+                AI Assistant
+            </div>
+        </header>
+
+
+        <section id="welcome" class="welcome">
+
+            <div class="emblem">§</div>
+
+            <span class="welcome-label">WELCOME TO CONSTITUTION AI</span>
+
+            <h1>
+                Understand your rights.<br>
+                <span>Know your Constitution.</span>
+            </h1>
+
+            <p>
+                Ask questions about the Indian Constitution
+                and explore its articles through AI-powered
+                document retrieval.
+            </p>
+
+            <div class="suggestions">
+
+                <button onclick="askSuggestion(this)">
+                    <span>⚖</span>
+                    <div>
+                        <strong>Fundamental Rights</strong>
+                        <small>What are the six categories?</small>
+                    </div>
+                    <b>↗</b>
+                </button>
+
+                <button onclick="askSuggestion(this)">
+                    <span>§</span>
+                    <div>
+                        <strong>Article 21</strong>
+                        <small>Explain the right to life.</small>
+                    </div>
+                    <b>↗</b>
+                </button>
+
+                <button onclick="askSuggestion(this)">
+                    <span>◇</span>
+                    <div>
+                        <strong>Right to Equality</strong>
+                        <small>What does Article 14 say?</small>
+                    </div>
+                    <b>↗</b>
+                </button>
+
+                <button onclick="askSuggestion(this)">
+                    <span>✦</span>
+                    <div>
+                        <strong>Fundamental Duties</strong>
+                        <small>What duties do citizens have?</small>
+                    </div>
+                    <b>↗</b>
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <section id="chatMessages" class="chat-messages"></section>
+
+
+        <footer class="chat-footer">
+
+            <form id="chatForm" class="input-container">
+
+                <textarea
+                    id="messageInput"
+                    placeholder="Ask anything about the Indian Constitution..."
+                    rows="1"
+                    required
+                ></textarea>
+
+                <button id="sendButton" type="submit" aria-label="Send">
+                    ↑
+                </button>
+
+            </form>
+
+            <p class="disclaimer">
+                AI-generated explanations may be inaccurate.
+                Verify important legal questions against official sources.
+            </p>
+
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
